@@ -3,6 +3,7 @@
 :root{
     --background: #85a9c3;
     --text-color: #1c1c1c;
+    --sub-text-color: #404040;
     --bg-color: #ebebeb;
     --button-color: #ffdd55;
     --status-color-green: #4b692f;
@@ -27,6 +28,10 @@ html, body{
   font-style: normal;
 }
 
+.sub-text{
+    color: var(--sub-text-color);
+}
+
 .container{
     width: 100vw;
     height: 100vh;
@@ -35,7 +40,13 @@ html, body{
     justify-content: center;
 }
 
+.viewer img{
+    max-width: 80%;
+    max-height: 80%;
+}
+
 .uploader{
+    width: 30%;
     padding: 10px;
     border-radius: 10px;
     background-color: var(--background);

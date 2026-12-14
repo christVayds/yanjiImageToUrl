@@ -9,11 +9,11 @@
 </head>
 <body>
     <div class="container">
-        <div class="uploader">
+        <div class="uploader" id="uploader">
             <div class="logo">
                 <image src="assets/images/logo.png" alt="Logo" width="100" />
                 <h1 class="hammersmith-one-regular">Yanji</h1>
-                <p class="hammersmith-one-regular">Share your image easily</p>
+                <p class="sub-text hammersmith-one-regular">Image to URL tool</p> 
             </div> 
            
             <div class="upload-section">
@@ -25,8 +25,10 @@
             <p class="hammersmith-one-regular" id="status"></p>
 
             <div class="hammersmith-one-regular" id="result"></div>
+        </div>
+        <div class="viewer hammersmith-one-regular" hidden>
+            <img id="viewImage" alt="Shared image">
         </div> 
-       </div> 
     </div> 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/scripts/index.js"></script>

@@ -86,12 +86,15 @@ uploadBtn.addEventListener("click", async () => {
         .getPublicUrl(data.path);
 
     const imageUrl = urlData.publicUrl;
+    
+    // Generate your custom website URL
+    const imageUrl2 = `${window.location.origin}/${encodeURIComponent(data.path)}`;
 
     // Display result
     result.innerHTML = `
         <img src="${imageUrl}" width="200">
         <br>
-        <!---<input id="shareLink" value="${imageUrl}" readonly>--->
+        <input id="shareLink" value="${imageUrl2}" readonly>
         <button id="copyBtn" class="hammersmith-one-regular">Copy Link</button>
     `;
 
@@ -205,3 +208,34 @@ async function CompressImage(file) {
         reader.readAsDataURL(file);
     });
 }
+
+async function loadImageViewer() {
+
+    const path = decodeURIComponent(
+        window.location.pathname.slice(1)
+    );
+
+    if (!path) return;
+
+    // Hide the uploader
+    document.getElementById("uploader").hidden = true;
+
+    // Get image URL from Supabase
+    const { data } = supabaseClient
+        .storage
+        .from("uploads")
+        .getPublicUrl(path);
+
+    const img = document.getElementById("viewImage");
+
+    img.src = data.publicUrl;
+
+    document.getElementById("viewer").hidden = false;
+
+    img.onerror = () => {
+        document.getElementById("viewer").innerHTML =
+            "<p>Image not found.</p>";
+    };
+}
+
+loadImageViewer();
