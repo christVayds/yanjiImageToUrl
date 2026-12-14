@@ -92,7 +92,7 @@ uploadBtn.addEventListener("click", async () => {
 
     // Display result
     result.innerHTML = `
-        <img src="${imageUrl}" width="200">
+        <img src="${urlData.publicUrl}" width="200">
         <br>
         <!---<input id="shareLink" value="${imageUrl}" readonly> --->
         <button id="copyBtn" class="hammersmith-one-regular">Copy Link</button>
@@ -231,6 +231,7 @@ async function loadImageViewer() {
     img.src = data.publicUrl;
 
     document.getElementById("viewer").hidden = false;
+    document.getElementById("viewer").style.display = "flex";
 
     img.onerror = () => {
         document.getElementById("viewer").innerHTML =
