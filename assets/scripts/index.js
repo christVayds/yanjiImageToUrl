@@ -85,16 +85,16 @@ uploadBtn.addEventListener("click", async () => {
         .from("uploads")
         .getPublicUrl(data.path);
 
-    const imageUrl = urlData.publicUrl;
+    //const imageUrl = urlData.publicUrl;
     
     // Generate your custom website URL
-    const imageUrl2 = `${window.location.origin}/${encodeURIComponent(data.path)}`;
+    const imageUrl = `${window.location.origin}/${encodeURIComponent(data.path)}`;
 
     // Display result
     result.innerHTML = `
         <img src="${imageUrl}" width="200">
         <br>
-        <input id="shareLink" value="${imageUrl2}" readonly>
+        <!---<input id="shareLink" value="${imageUrl}" readonly> --->
         <button id="copyBtn" class="hammersmith-one-regular">Copy Link</button>
     `;
 
