@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Hammersmith+One&display=swap');
+
+:root{
+    --background: #85a9c3;
+    --text-color: #1c1c1c;
+    --bg-color: #ebebeb;
+    --button-color: #ffdd55;
+    --status-color-green: #4b692f;
+    --status-color-red: #ff631b;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+html, body{
+    font-size: 18px;
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+}
+
+.hammersmith-one-regular {
+  font-family: "Hammersmith One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.container{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uploader{
+    padding: 10px;
+    border-radius: 10px;
+    background-color: var(--background);
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.logo{
+    padding-bottom: 10px;
+}
+
+.upload-section{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column; 
+}
+
+.upload-section h3{
+    padding-bottom: 10px;
+}
+
+#copyBtn,
+.upload-section button{
+    width: 100%;
+    margin-top: 10px;
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    background-color: var(--button-color);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+#status{
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--status-color-green);
+}
+
+#result img{
+    border-radius: 10px;
+}
+
+#result{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+
+/* Overrides for mobile phones (screens 767px and narrower) */
+@media (max-width: 767px) {
+    .uploader{
+        width: 80%;
+    }
+}
